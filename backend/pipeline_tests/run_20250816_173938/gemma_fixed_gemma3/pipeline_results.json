@@ -1,0 +1,28 @@
+{
+  "pipeline": "Gemma3 Analysis",
+  "test_name": "gemma_fixed",
+  "timestamp": "2025-08-16T17:40:30.816363",
+  "steps": {
+    "screenshot": {
+      "path": "pipeline_tests/run_20250816_173938/gemma_fixed_gemma3/1_screenshot.png",
+      "absolute_path": "/var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1755346180015_1.png",
+      "size": [
+        4112,
+        2658
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    "gemma_analysis": {
+      "model": "gemma3:27b",
+      "ocr_extraction_time": 18.422000885009766,
+      "prompt_length": 2152,
+      "processing_time": 180.08364582061768,
+      "total_time": 198.50564670562744,
+      "success": false,
+      "prompt_file": "pipeline_tests/run_20250816_173938/gemma_fixed_gemma3/2_gemma_prompt.txt",
+      "response_file": "pipeline_tests/run_20250816_173938/gemma_fixed_gemma3/3_gemma_response.json"
+    }
+  },
+  "total_processing_time": 198.50564670562744
+}

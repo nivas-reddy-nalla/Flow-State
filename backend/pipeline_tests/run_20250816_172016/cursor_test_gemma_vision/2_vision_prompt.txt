@@ -1,0 +1,14 @@
+Analyze this screenshot and provide detailed information about what the user is doing.
+
+Please provide:
+1. CONTENT_DESCRIPTION: Detailed description of what's visible in the screenshot
+2. USER_ACTIVITY: What the user appears to be doing
+3. APPLICATION: What application(s) are visible
+4. TEXT_CONTENT: Any text you can read in the image (if applicable)
+5. CATEGORY: Main category (work/learning/communication/entertainment/other)
+6. SUBCATEGORY: Specific subcategory
+7. KEY_TOPICS: List of main topics or themes (3-5 items)
+8. INSIGHTS: Any actionable insights or important observations
+9. CONFIDENCE: Your confidence level (0-1) in this analysis
+
+Format your response as JSON.

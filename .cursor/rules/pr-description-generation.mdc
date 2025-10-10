@@ -1,0 +1,211 @@
+# PR Description Generator Prompt Template
+
+## Instructions for AI IDE
+
+You are tasked with creating a comprehensive Pull Request (PR) description in markdown format. Generate a detailed, well-structured PR description that includes visual representations wherever possible.
+
+## PR Description Template Structure
+
+Generate the PR description following this exact structure:
+
+```markdown
+# 🎯 PR Title: [Descriptive title here]
+
+## 📋 Overview
+[Provide a brief 2-3 sentence summary of what this PR accomplishes]
+
+## 🔗 Related Issues
+- Fixes #[issue_number]
+- JIRA: [JIRA-XXXX](link)
+- Related to #[other_issue]
+
+## 🎨 Type of Change
+<!-- Check the relevant boxes -->
+- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
+- [ ] ✨ New feature (non-breaking change which adds functionality)
+- [ ] 💥 Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] 🔧 Refactoring (no functional changes)
+- [ ] 📝 Documentation update
+- [ ] 🎨 Style/UI update
+- [ ] ⚡ Performance improvement
+- [ ] ✅ Test update
+
+## 📝 Description
+
+### What Changed?
+[Detailed explanation of the changes made]
+
+### Why These Changes?
+[Explain the motivation and context]
+
+### How It Works?
+[Technical explanation of the implementation]
+
+## 📊 Visual Changes / Flow Diagrams
+
+### Before vs After (if UI changes)
+| Before | After |
+|--------|-------|
+| [Screenshot/Description] | [Screenshot/Description] |
+
+### Architecture/Flow Diagram (if applicable)
+```mermaid
+graph TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Process 1]
+    B -->|No| D[Process 2]
+    C --> E[End]
+    D --> E
+```
+
+### Sequence Diagram (for complex interactions)
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant Database
+    
+    User->>Frontend: Action
+    Frontend->>Backend: API Request
+    Backend->>Database: Query
+    Database-->>Backend: Response
+    Backend-->>Frontend: JSON Response
+    Frontend-->>User: Display Result
+```
+
+## 📁 Files Changed
+
+### Summary
+- **Files Modified:** X
+- **Lines Added:** +XXX
+- **Lines Deleted:** -XXX
+
+### Detailed Changes
+| File | Type | Description |
+|------|------|-------------|
+| `path/to/file1.js` | Modified | Added validation logic |
+| `path/to/file2.css` | Added | New styling for component |
+| `path/to/file3.md` | Deleted | Removed outdated documentation |
+
+## 🔍 Code Highlights
+
+### Key Changes
+```language
+// Highlight important code snippets
+// Example of the main logic change
+function newFeature() {
+    // Implementation details
+}
+```
+
+## ✅ Testing
+
+### Test Coverage
+- [ ] Unit tests added/updated
+- [ ] Integration tests added/updated
+- [ ] E2E tests added/updated
+- [ ] Manual testing completed
+
+### Test Results
+```
+✓ Test Suite 1 (X tests passed)
+✓ Test Suite 2 (Y tests passed)
+Coverage: XX%
+```
+
+### Testing Checklist
+- [ ] Tested on Chrome/Firefox/Safari
+- [ ] Tested on mobile devices
+- [ ] Tested error scenarios
+- [ ] Tested edge cases
+- [ ] Performance testing completed
+
+## 🚀 Deployment Notes
+
+### Pre-deployment Steps
+1. [ ] Database migration required
+2. [ ] Environment variables updated
+3. [ ] Configuration changes needed
+
+### Post-deployment Steps
+1. [ ] Monitor logs for errors
+2. [ ] Verify feature flags
+3. [ ] Check metrics/analytics
+
+## ⚠️ Breaking Changes / Risks
+
+### Breaking Changes
+- [ ] API contract changes
+- [ ] Database schema changes
+- [ ] Configuration format changes
+
+### Risks and Mitigation
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| [Describe risk] | High/Medium/Low | [How to handle] |
+
+## 📦 Dependencies
+
+### Added
+- `package-name@version` - Purpose
+
+### Updated
+- `package-name@old-version` → `@new-version`
+
+### Removed
+- `package-name@version` - Reason for removal
+
+## 📋 Checklist
+
+### Code Quality
+- [ ] Code follows project style guidelines
+- [ ] Self-review completed
+- [ ] Comments added for complex logic
+- [ ] No console.logs or debug code left
+
+### Documentation
+- [ ] README updated (if needed)
+- [ ] API documentation updated
+- [ ] Inline documentation added
+- [ ] CHANGELOG updated
+
+### Review
+- [ ] Ready for review
+- [ ] Requested reviews from: @reviewer1, @reviewer2
+
+## 💬 Additional Notes
+
+[Any additional context, concerns, or notes for reviewers]
+
+## 📸 Screenshots/GIFs
+
+[Add any relevant screenshots or GIFs demonstrating the changes]
+
+---
+**Review Priority:** 🔴 High / 🟡 Medium / 🟢 Low
+**Estimated Review Time:** XX minutes
+```
+
+## Usage Instructions
+
+1. **Copy this template** when creating a PR description
+2. **Fill in all relevant sections** with actual data from your changes
+3. **Remove sections** that don't apply to your PR
+4. **Add visual elements**:
+   - Use mermaid diagrams for flows
+   - Include before/after screenshots for UI changes
+   - Add code snippets for key changes
+5. **Use emoji indicators** for better visual scanning
+6. **Keep descriptions concise** but comprehensive
+
+## Tips for AI IDE
+
+When generating the PR description:
+- Analyze the git diff to automatically populate file changes
+- Generate appropriate mermaid diagrams based on the code flow
+- Create tables for better organization
+- Use checkboxes for actionable items
+- Include metrics where available (test coverage, performance impact)
+- Highlight breaking changes prominently
+- Suggest reviewers based on code ownership

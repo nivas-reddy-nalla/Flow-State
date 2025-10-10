@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "error": "HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)",
+  "model": "gemma3:27b"
+}

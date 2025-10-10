@@ -1,0 +1,93 @@
+{
+  "test_name": "flowstate_test",
+  "capture_mode": "full",
+  "screenshot_path": "/var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1755701122732_1.png",
+  "capture_time": 0.5088551044464111,
+  "timestamp": "2025-08-20T20:15:23.241527",
+  "pipelines": {
+    "paddle_gpt": {
+      "pipeline": "PaddleOCR + GPT-OSS",
+      "test_name": "flowstate_test",
+      "timestamp": "2025-08-20T20:15:23.241853",
+      "steps": {
+        "screenshot": {
+          "path": "ocr_comparison_20250820_201520/flowstate_test_paddle_gpt/1_screenshot.png",
+          "size": [
+            4112,
+            2658
+          ],
+          "format": "PNG"
+        },
+        "ocr": {
+          "engine": "EasyOCR (Fallback)",
+          "success": true,
+          "processing_time": 8.78857421875,
+          "text_length": 6257,
+          "output_file": "ocr_comparison_20250820_201520/flowstate_test_paddle_gpt/2_ocr_output.json",
+          "text_file": "ocr_comparison_20250820_201520/flowstate_test_paddle_gpt/3_extracted_text.txt"
+        },
+        "llm_analysis": {
+          "model": "gpt-oss:20b",
+          "prompt_length": 3560,
+          "processing_time": 110.38407778739929,
+          "success": true,
+          "prompt_file": "ocr_comparison_20250820_201520/flowstate_test_paddle_gpt/4_llm_prompt.txt",
+          "response_file": "ocr_comparison_20250820_201520/flowstate_test_paddle_gpt/5_llm_response.json"
+        }
+      },
+      "total_processing_time": 119.17265200614929
+    },
+    "easyocr_gpt": {
+      "pipeline": "EasyOCR + GPT-OSS",
+      "test_name": "flowstate_test",
+      "timestamp": "2025-08-20T20:17:22.738445",
+      "steps": {
+        "screenshot": {
+          "path": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/1_screenshot.png",
+          "size": [
+            4112,
+            2658
+          ],
+          "format": "PNG"
+        },
+        "ocr": {
+          "engine": "EasyOCR",
+          "success": true,
+          "processing_time": 20.011162996292114,
+          "text_length": 6257,
+          "output_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/2_ocr_output.json",
+          "text_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/3_extracted_text.txt"
+        },
+        "llm_analysis": {
+          "model": "gpt-oss:20b",
+          "prompt_length": 3560,
+          "processing_time": 52.57049298286438,
+          "success": true,
+          "prompt_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/4_llm_prompt.txt",
+          "response_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/5_llm_response.json"
+        }
+      },
+      "total_processing_time": 72.5816559791565
+    }
+  },
+  "comparison": {
+    "performance": {
+      "paddle_total_time": 119.17265200614929,
+      "easyocr_total_time": 72.5816559791565,
+      "paddle_ocr_time": 8.78857421875,
+      "easyocr_ocr_time": 20.011162996292114,
+      "time_difference": 46.5909960269928,
+      "faster_pipeline": "EasyOCR",
+      "ocr_speed_improvement": 56.08164192966475
+    },
+    "text_extraction": {
+      "paddle_text_length": 6257,
+      "easyocr_text_length": 6257,
+      "text_difference": 0
+    },
+    "engine_used": {
+      "paddle": "EasyOCR (Fallback)",
+      "easyocr": "EasyOCR"
+    }
+  }
+}

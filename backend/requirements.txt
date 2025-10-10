@@ -1,0 +1,32 @@
+# Core dependencies
+Pillow>=10.0.0              # Screenshot capture and image processing
+easyocr>=1.7.0              # Advanced OCR with deep learning models
+requests>=2.31.0            # HTTP requests for Ollama API communication
+sqlalchemy>=2.0.0           # Database ORM
+python-dotenv>=1.0.0        # Environment variable management
+pyyaml>=6.0              # YAML configuration parsing
+
+# Screenshot capture
+mss>=10.0.0                 # Cross-platform screenshot capture
+numpy>=1.21.0               # Array processing for image hashing
+
+# Process optimization and monitoring
+psutil>=5.9.0               # System and process utilities for memory monitoring
+
+# Development dependencies
+pytest>=7.4.0              # Testing framework
+pytest-cov>=4.1.0          # Test coverage
+pytest-mock>=3.11.0        # Mocking for tests
+black>=23.0.0              # Code formatting
+flake8>=6.0.0              # Code linting
+mypy>=1.5.0                # Type checking
+isort>=5.12.0              # Import sorting
+
+# Logging and monitoring
+colorlog>=6.7.0            # Colored logging output
+python-json-logger>=2.0.0   # JSON formatted logs
+
+# Utilities
+click>=8.1.0               # CLI interface
+apscheduler>=3.10.0        # Task scheduling (optional)
+PyQt6>=6.5.0

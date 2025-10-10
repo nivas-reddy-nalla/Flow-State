@@ -1,0 +1,32 @@
+{
+  "pipeline": "PaddleOCR + GPT-OSS",
+  "test_name": "gemma_test",
+  "timestamp": "2025-08-16T17:33:34.523904",
+  "steps": {
+    "screenshot": {
+      "path": "pipeline_tests/run_20250816_173332/gemma_test_paddle_gpt/1_screenshot.png",
+      "size": [
+        4112,
+        2658
+      ],
+      "format": "PNG"
+    },
+    "ocr": {
+      "engine": "EasyOCR (Fallback)",
+      "success": true,
+      "processing_time": 8.80189299583435,
+      "text_length": 6342,
+      "output_file": "pipeline_tests/run_20250816_173332/gemma_test_paddle_gpt/2_ocr_output.json",
+      "text_file": "pipeline_tests/run_20250816_173332/gemma_test_paddle_gpt/3_extracted_text.txt"
+    },
+    "llm_analysis": {
+      "model": "gpt-oss:20b",
+      "prompt_length": 3560,
+      "processing_time": 43.44815516471863,
+      "success": true,
+      "prompt_file": "pipeline_tests/run_20250816_173332/gemma_test_paddle_gpt/4_llm_prompt.txt",
+      "response_file": "pipeline_tests/run_20250816_173332/gemma_test_paddle_gpt/5_llm_response.json"
+    }
+  },
+  "total_processing_time": 52.25004816055298
+}

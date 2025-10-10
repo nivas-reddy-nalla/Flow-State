@@ -1,0 +1,32 @@
+{
+  "pipeline": "EasyOCR + GPT-OSS",
+  "test_name": "flowstate_test",
+  "timestamp": "2025-08-20T20:17:22.738445",
+  "steps": {
+    "screenshot": {
+      "path": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/1_screenshot.png",
+      "size": [
+        4112,
+        2658
+      ],
+      "format": "PNG"
+    },
+    "ocr": {
+      "engine": "EasyOCR",
+      "success": true,
+      "processing_time": 20.011162996292114,
+      "text_length": 6257,
+      "output_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/2_ocr_output.json",
+      "text_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/3_extracted_text.txt"
+    },
+    "llm_analysis": {
+      "model": "gpt-oss:20b",
+      "prompt_length": 3560,
+      "processing_time": 52.57049298286438,
+      "success": true,
+      "prompt_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/4_llm_prompt.txt",
+      "response_file": "ocr_comparison_20250820_201520/flowstate_test_easyocr_gpt/5_llm_response.json"
+    }
+  },
+  "total_processing_time": 72.5816559791565
+}

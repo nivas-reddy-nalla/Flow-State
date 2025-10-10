@@ -1,0 +1,24 @@
+I have a screenshot saved at: /var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1755345814136_1.png
+
+Screenshot Information:
+- Resolution: 4112x2658 pixels
+- Format: PNG
+- Mode: RGBA
+- Location: pipeline_tests/run_20250816_173332/gemma_test_gemma3/1_screenshot.png
+
+Text detected in the screenshot (first 1000 characters):
+Cursor File Edit Selection View Go Run Terminal Window Help 0 9 0 & G ? Q 81 Sat 16 Aug 5.33PM 7 FlowState Test OCR and LLM pipelines test_pipeline_comparison py 1,U X 1_screenshot png Icursor_test_paddle gpt 2_ocr_output json U 3_extracted_text.txt U 4_Ilm_prompt.txt U 88 backend test_pipeline_comparison py Ez PipelineComparison generate_summary_report 40 class PipelineComparison: 536 def generate_summary_report(self, results: Dict) : 548 f.writelf"_ *xPaddleOCR GPT-OSS:** {comp [ 'paddle_gpt_time' ] :.2f} secondsIn"_ 549 f.writelf"_ xxGemma3:27b:** {comp gemma3_time' ] :.2f} secondsIn" 550 f.writelf"_ x*Faster Pipeline:** comp [ ' faster_pipeline' ]}In") 551 f.writelf"_ xxSpeed Improvement:** {comp speed_improvement_percent' ] :.1f}sInln") 552 553 f.writel"## Pipeline 1: PaddleOCR GPT-OSSInIn" 554 paddle results pipelines' ] [ 'paddle_gpt 555 f.writelf"_ **OCR Engine:** {paddle[ 'steps' ] [ 'ocr' ] [ 'engine' ] }In") 556 f.writelf"_ **OCR Time:** {paddle[ 'steps' ] [ 'ocr' ] [ 'proce
+
+Based on this screenshot context, please analyze what the user is doing and provide:
+
+1. CONTENT_DESCRIPTION: Based on the detected text and image metadata, describe what content is likely visible
+2. USER_ACTIVITY: What the user appears to be doing based on the text content
+3. APPLICATION: What application(s) are likely being used (infer from text patterns)
+4. TEXT_SUMMARY: Summarize the key text content detected
+5. CATEGORY: Main category (work/learning/communication/entertainment/other)
+6. SUBCATEGORY: Specific subcategory based on content
+7. KEY_TOPICS: List of main topics or themes from the text (3-5 items)
+8. INSIGHTS: Any actionable insights based on the detected content
+9. CONFIDENCE: Your confidence level (0-1) in this analysis
+
+Format your response as JSON with these exact keys.

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for FlowState */
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Simplified custom classes without @apply for now */
+.glass-effect {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.floating-widget {
+  position: fixed;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  border: 2px solid white;
+}
+
+.floating-widget:hover {
+  transform: scale(1.1);
+}
+
+.activity-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #e5e7eb;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.activity-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.confidence-high {
+  border-left-color: #10b981;
+}
+
+.confidence-medium {
+  border-left-color: #f59e0b;
+}
+
+.confidence-low {
+  border-left-color: #ef4444;
+}

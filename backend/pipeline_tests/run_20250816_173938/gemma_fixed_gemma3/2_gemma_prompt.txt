@@ -1,0 +1,15 @@
+I have a screenshot saved at: /Users/nivasreddy.n/Desktop/FlowState/backend/pipeline_tests/run_20250816_173938/gemma_fixed_gemma3/1_screenshot.png
+
+Based on this screenshot context, please analyze what the user is doing and provide:
+
+1. CONTENT_DESCRIPTION: Based on the detected text and image metadata, describe what content is likely visible
+2. USER_ACTIVITY: What the user appears to be doing based on the text content
+3. APPLICATION: What application(s) are likely being used (infer from text patterns)
+4. TEXT_SUMMARY: Summarize the key text content detected
+5. CATEGORY: Main category (work/learning/communication/entertainment/other)
+6. SUBCATEGORY: Specific subcategory based on content
+7. KEY_TOPICS: List of main topics or themes from the text (3-5 items)
+8. INSIGHTS: Any actionable insights based on the detected content
+9. CONFIDENCE: Your confidence level (0-1) in this analysis
+
+Format your response as JSON with these exact keys.

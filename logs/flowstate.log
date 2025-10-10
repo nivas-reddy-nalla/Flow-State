@@ -1,0 +1,55 @@
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Initializing EasyOCR with languages: ['en']"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "GPU acceleration: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Paragraph mode: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "EasyOCR reader initialized successfully"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "OCR engine initialized - Languages: ['en'], Threshold: 0.6"}
+{"asctime": null, "levelname": null, "name": "processor.main.chunking", "message": "Text chunker initialized: max_size=2000, overlap=200"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Process isolated LLM initialized: 1 workers, 70s timeout"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitor initialized: warning=80.0%, critical=90.0%"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitoring started (interval: 30.0s)"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Optimized LLM engine initialized - Model: gpt-oss:20b"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Chunking: True, Summarization: True"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Process isolation: True"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Initializing EasyOCR with languages: ['en']"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "GPU acceleration: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Paragraph mode: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "EasyOCR reader initialized successfully"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "OCR engine initialized - Languages: ['en'], Threshold: 0.6"}
+{"asctime": null, "levelname": null, "name": "processor.main.chunking", "message": "Text chunker initialized: max_size=2000, overlap=200"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Process isolated LLM initialized: 1 workers, 70s timeout"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitor initialized: warning=80.0%, critical=90.0%"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitoring started (interval: 30.0s)"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Optimized LLM engine initialized - Model: gpt-oss:20b"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Chunking: True, Summarization: True"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Process isolation: True"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Process pool started with 1 workers"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Memory pressure warning: 82.2%"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request a84c2f7e processed successfully in 28.8s"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Memory pressure warning: 87.2%"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 7efbb3cf processed successfully in 10.1s"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request aa0c2b1a processed successfully in 6.0s"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Initializing EasyOCR with languages: ['en']"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "GPU acceleration: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "Paragraph mode: enabled"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "EasyOCR reader initialized successfully"}
+{"asctime": null, "levelname": null, "name": "ocr.main.engine", "message": "OCR engine initialized - Languages: ['en'], Threshold: 0.6"}
+{"asctime": null, "levelname": null, "name": "processor.main.chunking", "message": "Text chunker initialized: max_size=2000, overlap=200"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Process isolated LLM initialized: 1 workers, 70s timeout"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitor initialized: warning=80.0%, critical=90.0%"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Memory monitoring started (interval: 30.0s)"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Optimized LLM engine initialized - Model: gpt-oss:20b"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Chunking: True, Summarization: True"}
+{"asctime": null, "levelname": null, "name": "processor.main.engine", "message": "Process isolation: True"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Process pool started with 1 workers"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 48702ef4 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 48702ef4 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 48702ef4 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Using fallback response for request 48702ef4: summary"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 03c7fecc failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 03c7fecc failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 03c7fecc failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Using fallback response for request 03c7fecc: insights"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 1d101e25 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 1d101e25 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Request 1d101e25 failed with exception: [Errno 32] Broken pipe"}
+{"asctime": null, "levelname": null, "name": "processor.main.isolation", "message": "Using fallback response for request 1d101e25: title_description"}

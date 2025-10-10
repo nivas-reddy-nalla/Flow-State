@@ -1,0 +1,86 @@
+{
+  "test_name": "cursor_test",
+  "capture_mode": "full",
+  "screenshot_path": "/var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1755345018546_1.png",
+  "capture_time": 0.49245405197143555,
+  "timestamp": "2025-08-16T17:20:19.039729",
+  "pipelines": {
+    "paddle_gpt": {
+      "pipeline": "PaddleOCR + GPT-OSS",
+      "test_name": "cursor_test",
+      "timestamp": "2025-08-16T17:20:19.040189",
+      "steps": {
+        "screenshot": {
+          "path": "pipeline_tests/run_20250816_172016/cursor_test_paddle_gpt/1_screenshot.png",
+          "size": [
+            4112,
+            2658
+          ],
+          "format": "PNG"
+        },
+        "ocr": {
+          "engine": "EasyOCR (Fallback)",
+          "success": true,
+          "processing_time": 10.74674391746521,
+          "text_length": 6022,
+          "output_file": "pipeline_tests/run_20250816_172016/cursor_test_paddle_gpt/2_ocr_output.json",
+          "text_file": "pipeline_tests/run_20250816_172016/cursor_test_paddle_gpt/3_extracted_text.txt"
+        },
+        "llm_analysis": {
+          "model": "gpt-oss:20b",
+          "prompt_length": 3560,
+          "processing_time": 57.11945915222168,
+          "success": true,
+          "prompt_file": "pipeline_tests/run_20250816_172016/cursor_test_paddle_gpt/4_llm_prompt.txt",
+          "response_file": "pipeline_tests/run_20250816_172016/cursor_test_paddle_gpt/5_llm_response.json"
+        }
+      },
+      "total_processing_time": 67.86620306968689
+    },
+    "gemma_vision": {
+      "pipeline": "Gemma3 Vision",
+      "test_name": "cursor_test",
+      "timestamp": "2025-08-16T17:21:27.600596",
+      "steps": {
+        "screenshot": {
+          "path": "pipeline_tests/run_20250816_172016/cursor_test_gemma_vision/1_screenshot.png",
+          "size": [
+            4112,
+            2658
+          ],
+          "format": "PNG",
+          "base64_length": 1938832
+        },
+        "vision_analysis": {
+          "model": "gemma2:27b (fallback)",
+          "prompt_length": 677,
+          "processing_time": 0.04291701316833496,
+          "success": false,
+          "prompt_file": "pipeline_tests/run_20250816_172016/cursor_test_gemma_vision/2_vision_prompt.txt",
+          "response_file": "pipeline_tests/run_20250816_172016/cursor_test_gemma_vision/3_vision_response.json",
+          "fallback_used": true
+        }
+      },
+      "total_processing_time": 0.04291701316833496
+    }
+  },
+  "comparison": {
+    "performance": {
+      "paddle_gpt_time": 67.86620306968689,
+      "gemma_vision_time": 0.04291701316833496,
+      "time_difference": 67.82328605651855,
+      "faster_pipeline": "Gemma Vision",
+      "speed_improvement_percent": 99.93676231875789
+    },
+    "success_rates": {
+      "paddle_gpt": {
+        "ocr_success": true,
+        "llm_success": true
+      },
+      "gemma_vision": {
+        "vision_success": false,
+        "fallback_used": true
+      }
+    }
+  }
+}

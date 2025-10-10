@@ -1,0 +1,146 @@
+# FlowState Application Configuration
+
+app:
+  name: "FlowState"
+  version: "0.1.0"
+  debug: true
+  environment: "development"
+
+database:
+  type: "sqlite"
+  path: "flowstate.db"
+  echo: false  # Set to true to log SQL queries
+
+snapshot:
+  max_queue_size: 5            # Max screenshots in memory queue
+  quality: 85                  # Image compression quality (1-100)
+  max_resolution: [1920, 1080] # Max resolution for processing [width, height]
+  privacy_mode: true           # Enable privacy content filtering
+
+ocr:
+  # OCR Engine Selection: "easyocr" (baseline), "dots_ocr" (SOTA vision-language model)
+  engine: "easyocr"             # Current: EasyOCR (stable baseline)
+  # To enable dots.ocr: Change to "dots_ocr" and ensure vLLM server is running
+  
+  languages: ["en"]             # Languages for OCR processing
+  confidence_threshold: 60      # Minimum confidence for acceptable text (0-100%)
+  batch_size: 5                 # Max screenshots to process in one batch
+  
+  preprocessing:
+    enable: true                # Enable image preprocessing
+    enhance_contrast: true      # Enhance contrast for better OCR
+    denoise: false              # Apply denoising (experimental)
+  
+  text_processing:
+    min_length: 3               # Minimum text length to consider valid
+    max_length: 10000           # Maximum text length to process
+    clean_text: true            # Apply text cleaning and normalization
+  
+  structured_data:
+    extract_emails: true        # Extract email addresses
+    extract_urls: true          # Extract URLs
+    extract_dates: true         # Extract date patterns
+    extract_phone_numbers: true # Extract phone numbers
+    extract_code: true          # Extract code-like patterns
+  
+  # EasyOCR Settings (when engine = "easyocr")
+  easyocr_settings:
+    gpu: true                   # Use GPU acceleration (requires MPS on Mac)
+    detail: true                # Return detailed results with bounding boxes
+    paragraph: true             # Group text into paragraphs for better structure
+    width_ths: 0.7              # Text box width threshold
+    height_ths: 0.7             # Text box height threshold
+  
+  # dots.ocr Settings (when engine = "dots_ocr")
+  dots_ocr_settings:
+    mode: "vllm"                # Deployment mode: "vllm" (server) or "transformers" (direct)
+    vllm_url: "http://localhost:8000/v1/chat/completions"  # vLLM server endpoint
+    served_model_name: "model"  # Model name used by vLLM
+    model_path: "~/Desktop/FlowState/dots.ocr/weights/DotsOCR"  # For transformers mode
+    task: "layout_all"          # Task: "layout_all", "layout_only", "ocr", "grounding_ocr"
+    max_tokens: 24000           # Maximum tokens in response
+    capabilities:
+      layout_detection: true    # Detect layout elements
+      table_extraction: true    # Extract tables as HTML
+      formula_recognition: true # Extract formulas as LaTeX
+      reading_order: true       # Preserve reading order
+
+processor:
+  # Processing Mode: "hybrid" (BitNet + GPT-OSS), "fast" (BitNet only), "deep" (GPT-OSS only)
+  mode: "hybrid"                  # Intelligent hybrid processing (recommended)
+  
+  auto_process_ocr: true          # Automatically process OCR results with LLM
+  generate_insights: true         # Generate actionable insights from text
+  min_text_length: 50             # Minimum text length for LLM processing
+  batch_size: 3                   # Number of activities to process in batch
+  
+  # Optimization settings
+  max_chunk_size: 2000            # Maximum characters per text chunk
+  enable_chunking: true           # Enable intelligent text chunking for large texts
+  enable_summarization: true      # Enable text summarization for efficiency
+  enable_process_isolation: true  # Enable process isolation for reliability
+  
+  analysis_types:                 # Default analysis types to perform
+    - comprehensive               # Full text analysis
+    - insights                    # Actionable insights extraction
+    - title_description           # Generate titles and descriptions
+  
+  # Hybrid Processing Settings
+  hybrid:
+    confidence_threshold: 0.7     # Threshold for BitNet -> GPT-OSS escalation
+    processing_mode: "smart"      # "fast_only", "smart", "deep_only", "both"
+    enable_fast_categorization: true  # Use BitNet for quick categorization
+    enable_deep_analysis: true    # Use GPT-OSS for comprehensive analysis
+  
+  # BitNet Engine Settings (Fast Categorization)
+  bitnet:
+    model: "llama3.2:3b"          # Lightweight model as BitNet proxy
+    temperature: 0.1              # Low temperature for consistent categorization
+    max_tokens: 100               # Fast responses with limited tokens
+    timeout: 10                   # Fast timeout for quick responses
+  
+  # LLM Settings (Deep Analysis - GPT-OSS)
+  llm_settings:
+    temperature: 0.5              # LLM creativity level (reduced for consistency)
+    max_tokens: 800               # Maximum tokens in LLM response (reduced for efficiency)
+    timeout: 60                   # LLM request timeout in seconds
+    retries: 2                    # Number of retry attempts
+
+ollama:
+  base_url: "http://localhost:11434"
+  
+  # Model Configuration
+  models:
+    fast: "llama3.2:3b"           # Lightweight model for BitNet proxy (fast categorization)
+    deep: "gpt-oss:20b"           # Comprehensive model for deep analysis
+  
+  # Default model for legacy compatibility
+  model: "gpt-oss:20b"            # Primary LLM for deep analysis
+  
+  timeout: 60                     # 60 seconds timeout for local LLM performance
+  max_retries: 2                  # Fewer retries for faster feedback
+  
+  # Model-specific timeouts
+  timeouts:
+    fast_model: 10                # Fast models should respond quickly
+    deep_model: 60                # Deep models can take longer
+
+ui:
+  theme: "dark"
+  window_size: [1200, 800]
+  refresh_interval: 5
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/flowstate.log"
+  max_size_mb: 10
+  backup_count: 3
+  console_output: true
+  colored_output: true
+
+features:
+  auto_classification: true
+  sentiment_analysis: false
+  activity_grouping: true
+  smart_suggestions: false

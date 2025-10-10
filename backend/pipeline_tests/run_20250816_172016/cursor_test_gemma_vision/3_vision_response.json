@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "error": "HTTP 404: {\"error\":\"model 'gemma2:27b' not found\"}",
+  "model": "gemma2:27b",
+  "fallback_used": true
+}
