@@ -201,3 +201,5 @@ dots.ocr/
 # Test data may contain sensitive screenshots/data
 backend/pipeline_tests/
 backend/backend-test-logs/
+
+.cursor/
