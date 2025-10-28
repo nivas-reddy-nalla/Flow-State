@@ -15,12 +15,10 @@ from database.main.models import (
     ActivityType
 )
 
-# Note: Connection, repository, and init modules are imported on demand
-# to avoid circular import issues. Use direct imports when needed:
-#
-# from database.main.connection import get_db_manager, db_session
-# from database.main.repository import ActivityRepository
-# from database.main.init import initialize_database
+# Import other database utilities
+from database.main.connection import get_db_manager, db_session
+from database.main.repository import ActivityRepository, ActivitySessionRepository
+from database.main.init import initialize_database, verify_database_schema, get_database_status
 
 __all__ = [
     # Models
@@ -28,4 +26,14 @@ __all__ = [
     'Activity',
     'ActivitySession',
     'ActivityType',
+    # Connection
+    'get_db_manager',
+    'db_session',
+    # Repositories
+    'ActivityRepository',
+    'ActivitySessionRepository',
+    # Initialization
+    'initialize_database',
+    'verify_database_schema',
+    'get_database_status',
 ]

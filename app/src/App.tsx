@@ -13,6 +13,7 @@ function App() {
   // Manual app name for testing
   const [manualAppName, setManualAppName] = useState<string>('');
   const [showOcrText, setShowOcrText] = useState<boolean>(false);
+  const [ollamaAvailable, setOllamaAvailable] = useState<boolean | null>(null);
 
   const addTestResult = (message: string) => {
     setTestResults(prev => [...prev.slice(-4), `${new Date().toLocaleTimeString()}: ${message}`]);
@@ -25,10 +26,41 @@ function App() {
       addTestResult(`Backend status changed: ${status.running ? 'running' : 'stopped'} (${status.model ?? 'no model'})`);
     });
 
-    // Initial status check
+    // Check and request screen recording permissions on first run
+    const permissionsRequested = localStorage.getItem('fs-permissions-requested');
+    if (!permissionsRequested) {
+      tauriService.requestScreenPermissions().then(result => {
+        if (result.success) {
+          localStorage.setItem('fs-permissions-requested', 'true');
+          addTestResult(`Screen permissions: ${result.data ? 'granted' : 'denied'}`);
+        }
+      });
+    }
+
+    // Initial status check and auto-start backend if needed
     tauriService.checkBackendStatus().then(result => {
       if (result.success && result.data) {
         setBackendStatus(result.data);
+        
+        // Auto-start backend if not running
+        if (!result.data.running) {
+          addTestResult('Backend not running, starting automatically...');
+          tauriService.startPythonBackend().then(startResult => {
+            if (startResult.success) {
+              addTestResult('Backend started successfully');
+              // Re-check status after starting
+              setTimeout(() => {
+                tauriService.checkBackendStatus().then(recheckResult => {
+                  if (recheckResult.success && recheckResult.data) {
+                    setBackendStatus(recheckResult.data);
+                  }
+                });
+              }, 1000);
+            } else {
+              addTestResult(`Failed to start backend: ${startResult.error}`);
+            }
+          });
+        }
       }
     });
 
@@ -63,8 +95,19 @@ function App() {
       addTestResult('Captured and processed new activity');
       // Clear screenshot after successful processing
       setCapturedImage(null);
+      
+      // Check if LLM processing was available (confidence > 0.5 indicates LLM analysis)
+      if (result.data.confidenceScore < 0.5) {
+        setOllamaAvailable(false);
+      } else {
+        setOllamaAvailable(true);
+      }
     } else {
       addTestResult(`Capture & process failed: ${result.error}`);
+      // Check if error is related to Ollama
+      if (result.error?.includes('ollama') || result.error?.includes('LLM')) {
+        setOllamaAvailable(false);
+      }
     }
   };
 
@@ -224,6 +267,16 @@ function App() {
           </div>
         </header>
         
+        {/* Ollama Status Banner */}
+        {ollamaAvailable === false && (
+          <div className="bg-yellow-50 dark:bg-yellow-900/20 border-b border-yellow-200 dark:border-yellow-800 px-6 py-3">
+            <div className="flex items-center gap-2 text-sm text-yellow-800 dark:text-yellow-200">
+              <span>⚠️</span>
+              <span>Deep analysis unavailable - OCR-only mode active. Activities will be captured with text extraction only.</span>
+            </div>
+          </div>
+        )}
+        
         <div className="flex-1 p-6 overflow-auto">
           {/* Test Interface */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -379,13 +432,15 @@ function App() {
         </div>
       </main>
       
-      {/* Floating Screenshot Widget - Now Functional */}
+      {/* Floating Screenshot + Process Widget */}
       <button 
-        onClick={handleCaptureScreen}
-        className="fixed top-20 right-6 w-16 h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105"
+        onClick={handleCaptureAndProcess}
+        className="fixed top-20 right-6 w-16 h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex flex-col items-center justify-center transition-all hover:scale-105"
         data-testid="floating-widget"
+        title="Capture screen and run OCR + LLM"
       >
         <span className="text-2xl">📸</span>
+        <span className="text-[10px] font-semibold">Auto</span>
       </button>
     </div>
   );
