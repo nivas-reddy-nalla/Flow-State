@@ -26,7 +26,7 @@ from typing import Dict, Any, Optional
 from enum import Enum
 
 from processor.engines.bitnet_engine import BitNetEngine, ActivityCategory
-from processor.main.engine import ProcessorEngine
+from processor.main.engine import OptimizedLLMEngine
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +79,7 @@ class HybridProcessor:
             model=bitnet_model
         )
         
-        self.gpt_oss = ProcessorEngine()
+        self.gpt_oss = OptimizedLLMEngine()
         
         # Processing statistics
         self.stats = {
@@ -243,7 +243,7 @@ class HybridProcessor:
     def _run_gpt_oss(self, text: str, app_name: Optional[str]) -> Dict[str, Any]:
         """Run GPT-OSS analysis"""
         try:
-            # Use existing ProcessorEngine
+            # Use existing OptimizedLLMEngine
             result = self.gpt_oss.process_ocr_text(
                 ocr_text=text,
                 app_name=app_name or "Unknown"

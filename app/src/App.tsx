@@ -379,13 +379,15 @@ function App() {
         </div>
       </main>
       
-      {/* Floating Screenshot Widget - Now Functional */}
+      {/* Floating Screenshot + Process Widget */}
       <button 
-        onClick={handleCaptureScreen}
-        className="fixed top-20 right-6 w-16 h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105"
+        onClick={handleCaptureAndProcess}
+        className="fixed top-20 right-6 w-16 h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex flex-col items-center justify-center transition-all hover:scale-105"
         data-testid="floating-widget"
+        title="Capture screen and run OCR + LLM"
       >
         <span className="text-2xl">📸</span>
+        <span className="text-[10px] font-semibold">Auto</span>
       </button>
     </div>
   );
