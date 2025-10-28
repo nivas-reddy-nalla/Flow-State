@@ -24,6 +24,10 @@ sys.stderr = open(os.devnull, 'w')
 # Import our modules
 from ocr.main.engine import OCREngine
 from main.config_loader import get_config
+from database.main.repository import ActivityRepository
+from snapshot.main.service import get_snapshot_service
+from ocr.main.service import get_ocr_service
+from processor.main.service import get_processor_service
 
 # Remove all logger references - no logging at all!
 # logger = logging.getLogger(__name__)
@@ -34,9 +38,19 @@ def _write_response(response: dict):
         output = json.dumps(response)
         sys.stdout.write(output + '\n')
         sys.stdout.flush()
-    except:
-        # Silently fail - can't log or print anything
-        pass
+    except Exception as e:
+        # Last resort error handling - try to send error response
+        try:
+            error_response = json.dumps({
+                "id": response.get("id", "unknown"),
+                "success": False,
+                "error": f"Failed to encode response: {str(e)}"
+            })
+            sys.stdout.write(error_response + '\n')
+            sys.stdout.flush()
+        except:
+            # Complete failure - nothing we can do
+            pass
 
 
 def _now_iso() -> str:
@@ -54,10 +68,13 @@ def _init_simple_engines():
     
     if not simple_analysis_initialized:
         try:
-            from ocr.main.engine import OCREngine
-            ocr_engine = OCREngine()
+            # Initialize services from full backend pipeline
+            global snapshot_service, ocr_service, processor_service
+            snapshot_service = get_snapshot_service()
+            ocr_service = get_ocr_service()
+            processor_service = get_processor_service()
             simple_analysis_initialized = True
-        except:
+        except Exception:
             # Silently fail - can't log anything
             simple_analysis_initialized = True
             pass
@@ -112,11 +129,42 @@ def _simple_text_analysis(text: str, app_name: str) -> dict:
 
 def handle_health(request_id: str) -> None:
     # logger.info(f"Health check request: {request_id}") # Removed logger
-    _write_response({
-        "id": request_id,
-        "success": True,
-        "data": {"status": "ok"}
-    })
+    try:
+        # Initialize engines if not already done
+        _init_simple_engines()
+        
+        # Check if services are initialized
+        services_status = {
+            "snapshot_service": simple_analysis_initialized and 'snapshot_service' in globals(),
+            "ocr_service": simple_analysis_initialized and 'ocr_service' in globals(),
+            "processor_service": simple_analysis_initialized and 'processor_service' in globals()
+        }
+        
+        # Check Ollama connectivity
+        ollama_available = False
+        try:
+            import requests
+            response = requests.get('http://localhost:11434/api/tags', timeout=2)
+            ollama_available = response.status_code == 200
+        except:
+            pass
+        
+        _write_response({
+            "id": request_id,
+            "success": True,
+            "data": {
+                "status": "ok",
+                "services": services_status,
+                "ollama_available": ollama_available,
+                "initialized": simple_analysis_initialized
+            }
+        })
+    except Exception as e:
+        _write_response({
+            "id": request_id,
+            "success": False,
+            "error": str(e)
+        })
 
 
 def handle_process_llm(request_id: str, payload: dict) -> None:
@@ -126,6 +174,15 @@ def handle_process_llm(request_id: str, payload: dict) -> None:
     try:
         # Initialize simplified engines if needed
         _init_simple_engines()
+        
+        # Validate payload
+        if not payload:
+            _write_response({
+                "id": request_id,
+                "success": False,
+                "error": "Empty payload received"
+            })
+            return
         
         # Extract data from payload
         application_name = payload.get("applicationName", "Unknown")
@@ -143,33 +200,56 @@ def handle_process_llm(request_id: str, payload: dict) -> None:
         # logger.info(f"  - Image Data Size: {len(image_data) if image_data else 0} chars") # Removed logger
         
         # Process image if provided, otherwise use raw_text
-        if image_data and ocr_engine:
+        if image_data:
             try:
-                # logger.info("Decoding base64 image...") # Removed logger
-                # Decode base64 image
                 image_bytes = base64.b64decode(image_data)
-                # logger.info(f"Image decoded: {len(image_bytes)} bytes") # Removed logger
-                
                 image = Image.open(BytesIO(image_bytes))
-                # logger.info(f"Image opened: {image.size[0]}x{image.size[1]} pixels") # Removed logger
-                
-                # Extract text using OCR
-                # logger.info("Running OCR text extraction...") # Removed logger
-                ocr_result = ocr_engine.extract_text_from_image(image)
-                raw_text = ocr_result.get("text", "")
-                # logger.info(f"OCR extracted {len(raw_text)} characters") # Removed logger
+                screenshot_data = {
+                    'image': image,
+                    'timestamp': datetime.utcnow(),
+                    'context': {
+                        'application_name': application_name,
+                        'window_title': window_title
+                    },
+                    'capture_trigger': 'ipc_server'
+                }
+
+                # Run full pipeline: OCR + LLM
+                ocr_result = ocr_service.process_single_screenshot(screenshot_data)
+                raw_text = ocr_result.get('text', '')
+
                 if raw_text:
-                    # logger.info(f"OCR text preview: {raw_text[:100]}...") # Removed logger
-                    pass
-                
-            except Exception as e:
-                # logger.error(f"OCR processing failed: {e}") # Removed logger
-                # OCR failed, continue with existing raw_text
+                    activity_id = processor_service.create_activity_with_processing(
+                        screenshot_data=screenshot_data,
+                        title=f"Activity in {application_name}",
+                        description=f"Captured automatically from {application_name}"
+                    )
+
+                    if activity_id:
+                        repo = ActivityRepository()
+                        db_activity = repo.get_by_id(activity_id)
+                        if db_activity:
+                            activity = db_activity.to_dict()
+                            activity.update({
+                                'confidenceScore': db_activity.confidence_score or 0.0,
+                                'summary': db_activity.description or '',
+                                'rawText': db_activity.raw_text or '',
+                                'keyTopics': db_activity.tags.split(',') if db_activity.tags else []
+                            })
+                            _write_response({
+                                'id': request_id,
+                                'success': True,
+                                'data': {
+                                    'activity': activity,
+                                    'processingTime': int((time.time() - start) * 1000)
+                                }
+                            })
+                            return
+            except Exception:
                 pass
-                
-        # Skip processing if no text
+
+        # Fallback: retain existing simple analysis
         if not raw_text or len(raw_text.strip()) < 10:
-            # logger.warning(f"No sufficient text detected (only {len(raw_text)} chars)") # Removed logger
             activity = {
                 "id": f"activity-{uuid.uuid4()}",
                 "timestamp": timestamp,
@@ -189,11 +269,7 @@ def handle_process_llm(request_id: str, payload: dict) -> None:
                 "updatedAt": None,
             }
         else:
-            # Use simple text analysis (no LLM to avoid complexity)
-            # logger.info(f"Running text analysis on {len(raw_text)} characters...") # Removed logger
             analysis = _simple_text_analysis(raw_text, application_name)
-            
-            # Map analysis to activity format
             activity = {
                 "id": f"activity-{uuid.uuid4()}",
                 "timestamp": timestamp,

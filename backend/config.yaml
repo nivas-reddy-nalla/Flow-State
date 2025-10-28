@@ -24,7 +24,7 @@ ocr:
   
   languages: ["en"]             # Languages for OCR processing
   confidence_threshold: 60      # Minimum confidence for acceptable text (0-100%)
-  batch_size: 5                 # Max screenshots to process in one batch
+  batch_size: 1                 # Max screenshots to process in one batch (reduced for stability)
   
   preprocessing:
     enable: true                # Enable image preprocessing
@@ -45,8 +45,8 @@ ocr:
   
   # EasyOCR Settings (when engine = "easyocr")
   easyocr_settings:
-    gpu: true                   # Use GPU acceleration (requires MPS on Mac)
-    detail: true                # Return detailed results with bounding boxes
+    gpu: false                  # Use GPU acceleration (requires MPS on Mac) - CPU for stability
+    detail: false               # Return detailed results with bounding boxes (disabled for performance)
     paragraph: true             # Group text into paragraphs for better structure
     width_ths: 0.7              # Text box width threshold
     height_ths: 0.7             # Text box height threshold
@@ -66,16 +66,16 @@ ocr:
       reading_order: true       # Preserve reading order
 
 processor:
-  # Processing Mode: "hybrid" (BitNet + GPT-OSS), "fast" (BitNet only), "deep" (GPT-OSS only)
-  mode: "hybrid"                  # Intelligent hybrid processing (recommended)
+  # Processing Mode: "hybrid" (BitNet.cpp + Ollama), "fast" (BitNet only), "deep" (Ollama only)
+  mode: "deep"                    # Use Ollama only for simpler setup
   
   auto_process_ocr: true          # Automatically process OCR results with LLM
   generate_insights: true         # Generate actionable insights from text
   min_text_length: 50             # Minimum text length for LLM processing
-  batch_size: 3                   # Number of activities to process in batch
+  batch_size: 1                   # Number of activities to process in batch (reduced for stability)
   
   # Optimization settings
-  max_chunk_size: 2000            # Maximum characters per text chunk
+  max_chunk_size: 1500            # Maximum characters per text chunk (reduced for memory)
   enable_chunking: true           # Enable intelligent text chunking for large texts
   enable_summarization: true      # Enable text summarization for efficiency
   enable_process_isolation: true  # Enable process isolation for reliability
@@ -87,32 +87,45 @@ processor:
   
   # Hybrid Processing Settings
   hybrid:
-    confidence_threshold: 0.7     # Threshold for BitNet -> GPT-OSS escalation
+    confidence_threshold: 0.7     # Threshold for BitNet -> deep model escalation
     processing_mode: "smart"      # "fast_only", "smart", "deep_only", "both"
-    enable_fast_categorization: true  # Use BitNet for quick categorization
-    enable_deep_analysis: true    # Use GPT-OSS for comprehensive analysis
+    enable_fast_categorization: true  # Use BitNet.cpp for quick categorization
+    enable_deep_analysis: true    # Use deep model for comprehensive analysis
   
-  # BitNet Engine Settings (Fast Categorization)
-  bitnet:
-    model: "llama3.2:3b"          # Lightweight model as BitNet proxy
+  # Microsoft BitNet.cpp Settings (Primary - True 1.58-bit quantization)
+  bitnet_cpp:
+    enabled: false                # Enable BitNet.cpp (requires cmake build) - disabled by default
+    model_path: "BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf"
+    bitnet_dir: "BitNet"          # Relative to project root
+    threads: 4                    # CPU threads for inference
+    temperature: 0.1              # Low temperature for consistent categorization
+    max_tokens: 50                # Fast categorization responses
+    timeout: 10                   # Fast timeout for quick responses
+  
+  # Ollama Fallback (when BitNet.cpp unavailable)
+  bitnet_fallback:
+    enabled: true                 # Enable Ollama fallback
+    model: "gemma3:12b"           # Fastest working model from benchmarks (2.518s avg)
     temperature: 0.1              # Low temperature for consistent categorization
     max_tokens: 100               # Fast responses with limited tokens
     timeout: 10                   # Fast timeout for quick responses
   
-  # LLM Settings (Deep Analysis - GPT-OSS)
+  # LLM Settings (Deep Analysis)
   llm_settings:
     temperature: 0.5              # LLM creativity level (reduced for consistency)
-    max_tokens: 800               # Maximum tokens in LLM response (reduced for efficiency)
-    timeout: 60                   # LLM request timeout in seconds
+    max_tokens: 600               # Maximum tokens in LLM response (reduced for memory)
+    timeout: 45                   # LLM request timeout in seconds (reduced for faster feedback)
     retries: 2                    # Number of retry attempts
 
 ollama:
   base_url: "http://localhost:11434"
   
-  # Model Configuration
+  # Model Configuration (Based on benchmarks)
+  # Benchmark Results: deepseek-r1:8b (1.501s), gemma3:12b (2.518s), gpt-oss:20b (2.670s), llava:7b (2.748s)
   models:
-    fast: "llama3.2:3b"           # Lightweight model for BitNet proxy (fast categorization)
-    deep: "gpt-oss:20b"           # Comprehensive model for deep analysis
+    fast: "gemma3:12b"            # Fast categorization - 2.518s avg (best working model)
+    deep: "gpt-oss:20b"           # Comprehensive deep analysis - 2.670s avg
+    alternative_fast: "llava:7b"  # Alternative fast model - 2.748s avg
   
   # Default model for legacy compatibility
   model: "gpt-oss:20b"            # Primary LLM for deep analysis
@@ -122,8 +135,8 @@ ollama:
   
   # Model-specific timeouts
   timeouts:
-    fast_model: 10                # Fast models should respond quickly
-    deep_model: 60                # Deep models can take longer
+    fast_model: 10                # Fast models should respond quickly (gemma3:12b)
+    deep_model: 60                # Deep models can take longer (gpt-oss:20b)
 
 ui:
   theme: "dark"

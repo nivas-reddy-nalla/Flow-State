@@ -1,0 +1,50 @@
+[
+  {
+    "model": "deepseek-r1:8b",
+    "avg_time": 1.5013612270355225,
+    "min_time": 0.5268979072570801,
+    "max_time": 5.137728214263916,
+    "std_dev": 1.8185968347827586,
+    "sample_responses": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "model": "gemma3:12b",
+    "avg_time": 2.518022060394287,
+    "min_time": 0.31064605712890625,
+    "max_time": 11.10694408416748,
+    "std_dev": 4.295004962146997,
+    "sample_responses": [
+      "Coding.",
+      "Learning.",
+      "Learning"
+    ]
+  },
+  {
+    "model": "gpt-oss:20b",
+    "avg_time": 2.6696526050567626,
+    "min_time": 0.5610098838806152,
+    "max_time": 11.037633657455444,
+    "std_dev": 4.184023776185376,
+    "sample_responses": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "model": "llava:7b",
+    "avg_time": 2.7477771759033205,
+    "min_time": 0.14576172828674316,
+    "max_time": 13.029128074645996,
+    "std_dev": 5.140734274798719,
+    "sample_responses": [
+      "Programming",
+      "Education",
+      "Education"
+    ]
+  }
+]

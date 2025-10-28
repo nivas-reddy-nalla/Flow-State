@@ -51,10 +51,16 @@ pub async fn start_backend(_state: &AppState) -> Result<(), String> {
     .parent()
     .ok_or_else(|| "Failed to determine app root".to_string())?
     .to_path_buf();
-  let script_path = app_root.join("src-python/main/ipc_server.py");
+  
+  // Go up one more level to project root (app is a subdirectory)
+  let project_root = app_root.parent()
+    .ok_or_else(|| "Failed to determine project root".to_string())?
+    .to_path_buf();
+  
+  let script_path = project_root.join("backend/main/ipc_server.py");
 
-  // Use virtual environment Python executable
-  let venv_python = app_root.join("venv/bin/python");
+  // Use virtual environment Python executable from backend
+  let venv_python = project_root.join("backend/venv/bin/python");
   let python_cmd = if venv_python.exists() {
     venv_python.to_string_lossy().to_string()
   } else {
@@ -63,7 +69,7 @@ pub async fn start_backend(_state: &AppState) -> Result<(), String> {
 
   let mut cmd = Command::new(&python_cmd);
   cmd.arg(&script_path)
-    .current_dir(&app_root)
+    .current_dir(&project_root.join("backend"))  // Run from backend directory for config.yaml access
     .stdin(Stdio::piped())
     .stdout(Stdio::piped())
     .stderr(Stdio::inherit());

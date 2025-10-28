@@ -2,30 +2,31 @@
 
 FlowState is an AI-powered activity tracking and analysis application that captures your screen activity and uses machine learning to provide intelligent categorization and insights into your work patterns.
 
+## ⚡ Quick Start
+
+**New to FlowState?** Get up and running in 5 minutes:
+
+```bash
+./start.sh
+```
+
+📖 **[Read the Quick Start Guide](QUICKSTART.md)** for detailed setup instructions.
+
 ## Features
 
 - **Intelligent Activity Tracking**: Automated screenshot capture and analysis
 - **AI-Powered Categorization**: Uses LLM models to categorize activities (learning, viewing, achieving, solving)
 - **Real-time Processing**: OCR and LLM analysis for immediate insights
 - **Modern UI**: Clean, responsive interface built with React and Tauri
-- **Cross-Platform**: Desktop application for macOS, Windows, and Linux
+- **Privacy-First**: All processing happens locally on your machine
 
-## Quick Start
+## Requirements
 
-1. **Setup Development Environment**
-   ```bash
-   ./scripts/setup.sh
-   ```
-
-2. **Start Development Server**
-   ```bash
-   ./scripts/dev.sh
-   ```
-
-3. **Build for Production**
-   ```bash
-   ./scripts/build.sh
-   ```
+- **macOS** (10.15+) - Current platform support
+- **Python 3.9+** - Backend processing
+- **Node.js 18+** - Frontend application
+- **Rust** - Tauri framework
+- **Ollama** - Local LLM inference
 
 ## Project Structure
 

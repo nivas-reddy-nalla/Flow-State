@@ -4,6 +4,26 @@ import { ActivityLog } from '../types/Activity';
 import { LLMRequest, LLMResponse, TauriResponse } from '../types/LLM';
 
 export class TauriService {
+  private maxRetries = 2;
+  private retryDelay = 1000; // ms
+  
+  /**
+   * Execute a Tauri command with retry logic
+   */
+  private async executeWithRetry<T>(
+    fn: () => Promise<T>,
+    retries: number = this.maxRetries
+  ): Promise<T> {
+    try {
+      return await fn();
+    } catch (error) {
+      if (retries > 0) {
+        await new Promise(resolve => setTimeout(resolve, this.retryDelay));
+        return this.executeWithRetry(fn, retries - 1);
+      }
+      throw error;
+    }
+  }
   // Screenshot capture
   async captureScreen(): Promise<TauriResponse<string>> {
     try {
@@ -57,9 +77,10 @@ export class TauriService {
   // Complete screenshot processing pipeline
   async captureAndProcess(): Promise<TauriResponse<ActivityLog>> {
     try {
-      const result = await invoke<ActivityLog>('capture_and_process');
-      const activity = result;
-      return { success: true, data: activity };
+      const result = await this.executeWithRetry(() => 
+        invoke<ActivityLog>('capture_and_process')
+      );
+      return { success: true, data: result };
     } catch (error) {
       return { success: false, error: String(error) };
     }
@@ -68,7 +89,10 @@ export class TauriService {
   // Backend status
   async checkBackendStatus(): Promise<TauriResponse<{ running: boolean; model?: string }>> {
     try {
-      const result = await invoke<{ running: boolean; model?: string }>('check_backend_status');
+      const result = await this.executeWithRetry(() => 
+        invoke<{ running: boolean; model?: string }>('check_backend_status'),
+        1  // Only 1 retry for status checks
+      );
       return { success: true, data: result };
     } catch (error) {
       return { success: false, error: String(error) };
@@ -77,7 +101,9 @@ export class TauriService {
 
   async startPythonBackend(): Promise<TauriResponse<boolean>> {
     try {
-      const result = await invoke<boolean>('start_python_backend');
+      const result = await this.executeWithRetry(() => 
+        invoke<boolean>('start_python_backend')
+      );
       return { success: true, data: result };
     } catch (error) {
       return { success: false, error: String(error) };

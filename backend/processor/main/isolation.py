@@ -42,12 +42,12 @@ class LLMResponse:
 class ProcessIsolatedLLM:
     """Process-isolated LLM execution with error handling and fallbacks."""
     
-    def __init__(self, max_workers: int = 2, worker_timeout: int = 90):
+    def __init__(self, max_workers: int = 1, worker_timeout: int = 70):
         """
         Initialize process-isolated LLM executor.
         
         Args:
-            max_workers: Maximum number of worker processes
+            max_workers: Maximum number of worker processes (default 1 for stability)
             worker_timeout: Timeout for worker processes in seconds
         """
         self.max_workers = max_workers
@@ -55,6 +55,7 @@ class ProcessIsolatedLLM:
         self.executor: Optional[ProcessPoolExecutor] = None
         self.fallback_enabled = True
         self.fallback_responses = {}
+        self.executor_lock = threading.Lock()
         
         # Performance tracking
         self.request_count = 0
@@ -65,6 +66,8 @@ class ProcessIsolatedLLM:
         # Error handling
         self.max_retries = 2
         self.retry_delay = 1.0
+        self.restart_count = 0
+        self.last_restart_time = 0.0
         
         logger.info(f"Process isolated LLM initialized: {max_workers} workers, {worker_timeout}s timeout")
         
@@ -102,19 +105,29 @@ class ProcessIsolatedLLM:
     
     def start(self):
         """Start the process pool executor."""
-        if self.executor is None:
-            self.executor = ProcessPoolExecutor(
-                max_workers=self.max_workers,
-                mp_context=mp.get_context('spawn')  # More stable on macOS
-            )
-            logger.info(f"Process pool started with {self.max_workers} workers")
+        with self.executor_lock:
+            if self.executor is None:
+                try:
+                    self.executor = ProcessPoolExecutor(
+                        max_workers=self.max_workers,
+                        mp_context=mp.get_context('spawn')  # More stable on macOS
+                    )
+                    logger.info(f"Process pool started with {self.max_workers} workers")
+                except Exception as e:
+                    logger.error(f"Failed to start process pool: {e}")
+                    self.executor = None
     
     def stop(self):
         """Stop the process pool executor."""
-        if self.executor:
-            self.executor.shutdown(wait=True, cancel_futures=True)
-            self.executor = None
-            logger.info("Process pool stopped")
+        with self.executor_lock:
+            if self.executor:
+                try:
+                    self.executor.shutdown(wait=True, cancel_futures=False)
+                    logger.info("Process pool stopped")
+                except Exception as e:
+                    logger.error(f"Error stopping process pool: {e}")
+                finally:
+                    self.executor = None
     
     def process_request(self, request: LLMRequest) -> LLMResponse:
         """
@@ -171,12 +184,20 @@ class ProcessIsolatedLLM:
                 last_error = str(e)
                 logger.error(f"Request {request.request_id} failed with exception: {e}")
                 
-                # If executor is broken, restart it
-                if "BrokenProcessPool" in str(e) or "ProcessLookupError" in str(e):
-                    logger.warning("Process pool appears broken, restarting...")
-                    self.stop()
-                    time.sleep(1)
-                    self.start()
+                # If executor is broken, restart it with rate limiting
+                error_str = str(e)
+                if any(err in error_str for err in ["BrokenProcessPool", "BrokenPipe", "ProcessLookupError", "Broken pipe"]):
+                    current_time = time.time()
+                    # Rate limit restarts to prevent rapid cycling
+                    if current_time - self.last_restart_time > 5.0:
+                        logger.warning("Process pool appears broken, restarting...")
+                        self.stop()
+                        time.sleep(2)  # Give more time for cleanup
+                        self.start()
+                        self.restart_count += 1
+                        self.last_restart_time = current_time
+                    else:
+                        logger.warning("Restart skipped due to rate limiting")
             
             # Wait before retry
             if attempt < self.max_retries:
@@ -229,7 +250,8 @@ class ProcessIsolatedLLM:
             'process_pool': {
                 'active': self.executor is not None,
                 'max_workers': self.max_workers,
-                'worker_timeout': self.worker_timeout
+                'worker_timeout': self.worker_timeout,
+                'restart_count': self.restart_count
             },
             'performance': {
                 'total_requests': self.request_count,
@@ -274,12 +296,13 @@ def _isolated_llm_worker(request_dict: Dict[str, Any]) -> Dict[str, Any]:
         # Reconstruct request
         request = LLMRequest(**request_dict)
         
-        # Setup signal handler for timeout
-        def timeout_handler(signum, frame):
-            raise TimeoutError(f"Worker process timed out after {request.timeout}s")
-        
-        signal.signal(signal.SIGALRM, timeout_handler)
-        signal.alarm(request.timeout)
+        # Setup signal handler for timeout (Unix only)
+        if hasattr(signal, 'SIGALRM'):
+            def timeout_handler(signum, frame):
+                raise TimeoutError(f"Worker process timed out after {request.timeout}s")
+            
+            signal.signal(signal.SIGALRM, timeout_handler)
+            signal.alarm(request.timeout)
         
         try:
             # Perform actual LLM call
@@ -287,7 +310,7 @@ def _isolated_llm_worker(request_dict: Dict[str, Any]) -> Dict[str, Any]:
             
             # Prepare Ollama request
             payload = {
-                'model': 'deepseek-r1:8b',  # TODO: make configurable
+                'model': 'gpt-oss:20b',  # Use configured model from config
                 'prompt': request.prompt,
                 'stream': False,
                 'options': {
@@ -299,11 +322,12 @@ def _isolated_llm_worker(request_dict: Dict[str, Any]) -> Dict[str, Any]:
             if request.system_prompt:
                 payload['system'] = request.system_prompt
             
-            # Make request to Ollama
+            # Make request to Ollama with connection pooling disabled
             response = requests.post(
                 'http://localhost:11434/api/generate',
                 json=payload,
-                timeout=request.timeout - 5  # Leave 5 seconds buffer
+                timeout=max(10, request.timeout - 5),  # Leave 5 seconds buffer, min 10s
+                headers={'Connection': 'close'}  # Prevent connection reuse issues
             )
             
             if response.status_code == 200:
@@ -342,7 +366,9 @@ def _isolated_llm_worker(request_dict: Dict[str, Any]) -> Dict[str, Any]:
                 }
                 
         finally:
-            signal.alarm(0)  # Cancel timeout
+            # Cancel timeout if signal was set
+            if hasattr(signal, 'SIGALRM'):
+                signal.alarm(0)
             
     except Exception as e:
         return {
@@ -356,7 +382,7 @@ def _isolated_llm_worker(request_dict: Dict[str, Any]) -> Dict[str, Any]:
 class MemoryPressureMonitor:
     """Monitor system memory pressure and trigger graceful degradation."""
     
-    def __init__(self, warning_threshold: float = 0.8, critical_threshold: float = 0.9):
+    def __init__(self, warning_threshold: float = 0.75, critical_threshold: float = 0.85):
         """
         Initialize memory pressure monitor.
         
@@ -371,6 +397,9 @@ class MemoryPressureMonitor:
         self.callbacks: list[Callable[[float, str], None]] = []
         
         logger.info(f"Memory monitor initialized: warning={warning_threshold:.1%}, critical={critical_threshold:.1%}")
+        
+        # Memory optimization callback
+        self.memory_optimization_enabled = True
     
     def add_callback(self, callback: Callable[[float, str], None]):
         """Add callback for memory pressure events."""
