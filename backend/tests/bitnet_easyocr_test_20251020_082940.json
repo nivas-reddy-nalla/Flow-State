@@ -1,0 +1,33 @@
+{
+  "test_name": "EasyOCR + BitNet Integration",
+  "timestamp": "2025-10-20T08:29:40.906979",
+  "total_iterations": 1,
+  "successful_iterations": 0,
+  "engine_info": {
+    "bitnet_available": false,
+    "model_path": "/Users/nivasreddy.n/Desktop/FlowState/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf",
+    "fallback_model": "gemma3:12b",
+    "ollama_url": "http://localhost:11434"
+  },
+  "results": [
+    {
+      "timestamp": "2025-10-20T08:29:33.657640",
+      "success": false,
+      "timings": {
+        "capture": 0.39775586128234863,
+        "ocr": 6.8505659103393555
+      },
+      "errors": [
+        "OCR failed: None"
+      ],
+      "screenshot_path": "/var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1760929173657_1.png"
+    }
+  ],
+  "summary": {
+    "avg_capture_time": 0,
+    "avg_ocr_time": 0,
+    "avg_categorization_time": 0,
+    "avg_insights_time": 0,
+    "avg_total_time": 0
+  }
+}

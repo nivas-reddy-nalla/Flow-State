@@ -1,0 +1,41 @@
+{
+  "test_name": "EasyOCR + BitNet Integration",
+  "timestamp": "2025-10-20T08:30:43.027816",
+  "total_iterations": 1,
+  "successful_iterations": 1,
+  "engine_info": {
+    "bitnet_available": false,
+    "model_path": "/Users/nivasreddy.n/Desktop/FlowState/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf",
+    "fallback_model": "gemma3:12b",
+    "ollama_url": "http://localhost:11434"
+  },
+  "results": [
+    {
+      "timestamp": "2025-10-20T08:30:14.686850",
+      "success": true,
+      "timings": {
+        "capture": 0.23854899406433105,
+        "ocr": 7.316699743270874,
+        "categorization": 8.387763261795044,
+        "insights": 12.395182132720947,
+        "total": 28.338194131851196
+      },
+      "errors": [],
+      "screenshot_path": "/var/folders/f8/2f1swrd15q541pdppb75wdlh0000gn/T/flowstate_capture_fullscreen_1760929214687_1.png",
+      "text_length": 5254,
+      "text_sample": "Cursor File Edit Selection View Go Run Terminal Window Help 0 < 0 7 Q 8 Mon 20 Oct 8:30AM 7 FlowState Project status update inquiry net_cpp_engine py U test_bitnet_easyocrpy U X bitnet_easyocr_test_20",
+      "category": "working",
+      "confidence": 0.8,
+      "categorization_engine": "Ollama gemma3:12b",
+      "insights": "Okay, let's break down this activity log and provide the requested analysis.\n\n**1. Main Activity Category:**\n\n*   **Software Testing/Debugging & Development:** This is the dominant activity. The presence of \"test\\_bitnet\\_easyocr.py\", \"backend test\\_bitnet\\_easyocr.py\", \"class BitNetEasyOCRTest\", \"run\\_single\\_iteration\", \"ocr\\_start\", \"ocr\\_result\", and the explicit mention of \"test\" strongly indicate software testing. The developer is likely debugging or verifying the functionality of a backend component (likely involving OCR - Optical Character Recognition).\n\n**2. Key Insights:**\n\n*   **OCR Integration & Performance:** The activity heavily revolves around using EasyOCR for text extraction. The developer is tracking \"ocr time\" (ocr\\_start and ocr\\_result), suggesting a focus on the performance and accuracy of the OCR process.  The \"ocr\\_start time.time\" line is a clear attempt to measure execution time.\n*   **Debugging/Error Handling:** The \"Thought for 2s There's an error in t\" line is a critical indicator.  The developer is actively troubleshooting an error. The short \"Thought\" period suggests they are trying to quickly diagnose the problem. The incomplete sentence \"There's an error in t\" implies the error message was cut off or the developer was interrupted.\n*   **File Management & Execution:** The `cd /",
+      "insights_engine": "Ollama gemma3:12b"
+    }
+  ],
+  "summary": {
+    "avg_capture_time": 0.23854899406433105,
+    "avg_ocr_time": 7.316699743270874,
+    "avg_categorization_time": 8.387763261795044,
+    "avg_insights_time": 12.395182132720947,
+    "avg_total_time": 28.338194131851196
+  }
+}
